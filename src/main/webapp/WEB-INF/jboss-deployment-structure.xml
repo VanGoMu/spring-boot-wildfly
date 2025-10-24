@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jboss-deployment-structure>
+    <deployment>
+        <!-- Exclude subsystems to avoid conflicts with Spring Boot -->
+        <exclude-subsystems>
+            <subsystem name="logging"/>
+        </exclude-subsystems>
+        
+        <!-- Explicitly exclude conflicting modules -->
+        <exclusions>
+            <module name="org.slf4j"/>
+            <module name="org.slf4j.impl"/>
+            <module name="org.apache.commons.logging"/>
+            <module name="org.jboss.logging"/>
+            <module name="org.jboss.logging.jul-to-slf4j-stub"/>
+            <module name="org.jboss.logmanager"/>
+        </exclusions>
+    </deployment>
+</jboss-deployment-structure>
